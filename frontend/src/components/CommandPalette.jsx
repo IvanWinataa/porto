@@ -263,7 +263,7 @@ export default function CommandPalette({ isOpen, onClose, onOpen, onOpenResume }
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 p-4 bg-black/80 backdrop-blur-lg transition-opacity duration-300 animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 pt-20 sm:pt-28 bg-black/80 backdrop-blur-lg transition-opacity duration-300 animate-fadeIn"
       onClick={onClose}
     >
       <div 
@@ -325,7 +325,7 @@ export default function CommandPalette({ isOpen, onClose, onOpen, onOpenResume }
         </div>
 
         {/* Command Results */}
-        <div ref={resultsRef} id="command-palette-results" role="listbox" aria-label={t('Commands', 'Perintah')} className="max-h-80 overflow-y-auto p-2 space-y-1">
+        <div ref={resultsRef} id="command-palette-results" role="listbox" aria-label={t('Commands', 'Perintah')} className="max-h-[min(20rem,calc(100dvh_-_15rem))] overflow-y-auto p-2 space-y-1">
           {filteredCommands.length > 0 ? (
             filteredCommands.map((cmd, idx) => {
               const isSelected = idx === selectedIndex;
