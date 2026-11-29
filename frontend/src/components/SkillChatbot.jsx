@@ -174,6 +174,7 @@ export default function SkillChatbot() {
   ]);
   const inputRef = useRef(null);
   const launcherRef = useRef(null);
+  const panelRef = useRef(null);
   const endOfMessagesRef = useRef(null);
   const dragRef = useRef(null);
   const suppressLauncherClickRef = useRef(false);
@@ -272,6 +273,30 @@ export default function SkillChatbot() {
   }, [isOpen]);
 
   useEffect(() => {
+    const keepWithinViewport = () => {
+      const adjustOffset = (element, setOffset) => {
+        if (!element) return;
+
+        const rect = element.getBoundingClientRect();
+        const left = rect.right - element.offsetWidth;
+        const top = rect.bottom - element.offsetHeight;
+        const deltaX = left < 8 ? 8 - left : Math.min(0, window.innerWidth - 8 - rect.right);
+        const deltaY = top < 8 ? 8 - top : Math.min(0, window.innerHeight - 8 - rect.bottom);
+
+        if (deltaX || deltaY) {
+          setOffset((current) => ({ x: current.x + deltaX, y: current.y + deltaY }));
+        }
+      };
+
+      adjustOffset(launcherRef.current, setLauncherOffset);
+      adjustOffset(panelRef.current, setPanelOffset);
+    };
+
+    window.addEventListener('resize', keepWithinViewport);
+    return () => window.removeEventListener('resize', keepWithinViewport);
+  }, []);
+
+  useEffect(() => {
     const composer = inputRef.current;
     if (!composer) return;
 
@@ -318,6 +343,7 @@ export default function SkillChatbot() {
       onPointerCancel={endDrag}
     >
       <section
+        ref={panelRef}
         id="skill-chatbot-panel"
         role="dialog"
         aria-modal="false"
