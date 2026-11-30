@@ -212,7 +212,7 @@ export default function ProjectModal({ project, onClose }) {
 
         {/* Pinned Project Actions */}
         <footer className="flex shrink-0 flex-col gap-3 border-t border-white/10 bg-black/40 px-4 py-3 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-4">
-          <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto">
+          <div className={`grid w-full gap-2 sm:flex sm:w-auto ${project.github_url ? 'grid-cols-2' : 'grid-cols-1'}`}>
             {project.live_url ? (
               <a
                 href={project.live_url}
