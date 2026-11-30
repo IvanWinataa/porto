@@ -212,8 +212,8 @@ export default function ProjectModal({ project, onClose }) {
 
         {/* Pinned Project Actions */}
         <footer className="flex shrink-0 flex-col gap-3 border-t border-white/10 bg-black/40 px-4 py-3 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-4">
-          <div className={`grid w-full gap-2 sm:flex sm:w-auto ${project.github_url ? 'grid-cols-2' : 'grid-cols-1'}`}>
-            {project.live_url ? (
+          <div className={`grid w-full gap-2 sm:flex sm:w-auto ${project.live_url && project.github_url ? 'grid-cols-2' : 'grid-cols-1'}`}>
+            {project.live_url && (
               <a
                 href={project.live_url}
                 target="_blank"
@@ -223,10 +223,6 @@ export default function ProjectModal({ project, onClose }) {
                 <span>{t('Live Demo', 'Demo Langsung')}</span>
                 <Icon name="externalLink" className="h-4 w-4 transition-transform duration-200 group-hover/demo:-translate-y-0.5 group-hover/demo:translate-x-0.5" />
               </a>
-            ) : (
-              <span className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/5 bg-white/[0.03] px-4 text-center font-mono text-xs text-slate-500 sm:min-w-40">
-                {t('Demo link unavailable', 'Tautan demo belum tersedia')}
-              </span>
             )}
 
             {project.github_url && (
@@ -239,6 +235,12 @@ export default function ProjectModal({ project, onClose }) {
                 <Icon name="github" className="h-4 w-4 transition-transform duration-200 group-hover/source:scale-110" />
                 <span>{t('Source Code', 'Kode Sumber')}</span>
               </a>
+            )}
+
+            {!project.live_url && !project.github_url && (
+              <span className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/5 bg-white/[0.03] px-4 text-center font-mono text-xs text-slate-500 sm:min-w-40">
+                {t('Project links unavailable', 'Tautan proyek belum tersedia')}
+              </span>
             )}
           </div>
 
