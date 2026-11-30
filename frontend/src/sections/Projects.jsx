@@ -414,7 +414,7 @@ export default function Projects() {
                       </span>
                     </button>
 
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <div className={`grid grid-cols-1 gap-2 ${project.github_url && project.live_url ? 'sm:grid-cols-2' : ''}`}>
                       {project.github_url && (
                         <a
                           href={project.github_url}
@@ -428,7 +428,7 @@ export default function Projects() {
                         </a>
                       )}
 
-                      {project.live_url ? (
+                      {project.live_url && (
                         <a
                           href={project.live_url}
                           target="_blank"
@@ -439,9 +439,11 @@ export default function Projects() {
                           <span>{t('Live Demo', 'Demo Langsung')}</span>
                           <Icon name="externalLink" className="h-4 w-4 transition-transform duration-300 group-hover/demo:-translate-y-0.5 group-hover/demo:translate-x-0.5" />
                         </a>
-                      ) : (
+                      )}
+
+                      {!project.github_url && !project.live_url && (
                         <span className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/5 bg-white/[0.03] px-4 text-center text-xs font-mono text-slate-500">
-                          {t('Demo link unavailable', 'Tautan demo belum tersedia')}
+                          {t('Project links unavailable', 'Tautan proyek belum tersedia')}
                         </span>
                       )}
                     </div>
