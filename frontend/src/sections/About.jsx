@@ -86,9 +86,9 @@ export default function About() {
           {/* Grouped Skills */}
           <div className="lg:col-span-5">
             <GlassCard>
-              <div className="mb-5 flex items-center justify-between gap-3 sm:mb-6">
-                <h3 className="text-lg font-bold text-white">{t('Technical Arsenal', 'Kumpulan Teknologi')}</h3>
-                <span className="font-mono text-xs text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-full border border-teal-500/20">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-6">
+                <h3 className="min-w-0 text-balance text-lg font-bold text-white">{t('Technical Arsenal', 'Kumpulan Teknologi')}</h3>
+                <span className="shrink-0 whitespace-nowrap font-mono text-xs text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-full border border-teal-500/20">
                   {allSkills.length} {t('Technologies', 'Teknologi')}
                 </span>
               </div>
