@@ -179,7 +179,7 @@ export default function Hero({ onOpenResume }) {
               </div>
 
               {/* Terminal Code Area */}
-              <div className="overflow-x-auto bg-[#060812]/90 p-3 font-mono text-xs leading-relaxed text-slate-300 sm:p-5 sm:text-sm">
+              <div className="overflow-x-auto bg-[#060812]/90 p-3 font-mono text-xs leading-relaxed text-slate-300 sm:p-4 sm:text-[13px]">
                 <div className="flex min-w-max items-start gap-2 sm:gap-4">
                   <div className="select-none pr-1 text-right font-mono text-slate-600 sm:pr-2">
                     1<br />2<br />3<br />4<br />5<br />6<br />7<br />8
