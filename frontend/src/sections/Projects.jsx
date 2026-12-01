@@ -342,6 +342,7 @@ export default function Projects() {
               <ScrollReveal key={`${project.id}-${activeCategory}-${activeTechnology}`} delay={Math.min(index * 65, 260)} className="h-full min-w-0">
                 <GlassCard
                   className="project-card group flex h-full flex-col justify-between hover:border-blue-500/40 transition-all duration-300 relative"
+                  contentClassName="flex flex-1 flex-col justify-between"
                 >
                 <div>
                   {/* Browser-style project preview */}

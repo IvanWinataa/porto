@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function GlassCard({ children, className = '', onClick }) {
+export default function GlassCard({ children, className = '', contentClassName = '', onClick }) {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
 
@@ -31,7 +31,7 @@ export default function GlassCard({ children, className = '', onClick }) {
           }}
         />
       )}
-      <div className="relative z-10">
+      <div className={`relative z-10 ${contentClassName}`}>
         {children}
       </div>
     </div>
