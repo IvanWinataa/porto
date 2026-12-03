@@ -116,9 +116,9 @@ export default function About() {
                 ))}
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/10 font-mono text-xs text-slate-500 flex items-center justify-between">
-                <span>{t('Status: Updated 2026', 'Status: Diperbarui 2026')}</span>
-                <span className="text-blue-400">{t('100% Modular', '100% Modular')}</span>
+              <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-white/10 pt-4 font-mono text-xs text-slate-500">
+                <span className="min-w-0">{t('Status: Updated 2026', 'Status: Diperbarui 2026')}</span>
+                <span className="ml-auto shrink-0 text-blue-400">{t('100% Modular', '100% Modular')}</span>
               </div>
             </GlassCard>
           </div>
