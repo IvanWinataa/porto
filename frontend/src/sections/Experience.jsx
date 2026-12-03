@@ -51,7 +51,7 @@ export default function Experience() {
                   <h3 className="text-xl font-bold text-white group-hover:text-teal-300 transition-colors">
                     {exp.role}
                   </h3>
-                  <span className="font-mono text-xs text-slate-400 bg-white/5 border border-white/10 px-3 py-1 rounded-lg">
+                  <span className="min-w-0 max-w-full break-words rounded-lg border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs leading-relaxed text-slate-400">
                     <Icon name="mapPin" className="mr-1 inline-block h-3.5 w-3.5 align-[-2px] text-teal-400" /> {getLocationLabel(exp.location, language)} <span aria-hidden="true">•</span> {getEmploymentTypeLabel(exp.type, language)}
                   </span>
                 </div>
