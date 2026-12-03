@@ -263,7 +263,8 @@ export default function ApiPlayground() {
                     value={requestBody}
                     onChange={(e) => setRequestBody(e.target.value)}
                     rows={6}
-                    className="w-full resize-none rounded-xl border border-white/10 bg-black/60 p-3 font-mono text-xs text-slate-200 transition-[border-color,box-shadow] duration-200 focus:border-teal-400/50 focus:outline-none focus:ring-2 focus:ring-teal-400/20"
+                    spellCheck={false}
+                    className="min-h-36 max-h-80 w-full resize-y rounded-xl border border-white/10 bg-black/60 p-3 font-mono text-xs text-slate-200 transition-[border-color,box-shadow] duration-200 focus:border-teal-400/50 focus:outline-none focus:ring-2 focus:ring-teal-400/20"
                     placeholder={t('Enter JSON payload...', 'Masukkan payload JSON...')}
                   />
                 </div>
