@@ -116,11 +116,12 @@ export default function ApiPlayground() {
       const res = await fetch(`${BASE_URL}${selectedPreset.path}`, options);
       const elapsed = Math.round(performance.now() - start);
 
+      const rawResponse = await res.text();
       let data;
       try {
-        data = await res.json();
+        data = JSON.parse(rawResponse);
       } catch {
-        data = { raw: await res.text() };
+        data = { raw: rawResponse };
       }
 
       setResponseMeta({
