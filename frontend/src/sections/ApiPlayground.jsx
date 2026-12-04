@@ -61,6 +61,7 @@ export default function ApiPlayground() {
   const { t } = useLanguage();
   const [selectedPreset, setSelectedPreset] = useState(PRESET_ENDPOINTS[0]);
   const [requestBody, setRequestBody] = useState(PRESET_ENDPOINTS[0].defaultBody || '');
+  const [payloadError, setPayloadError] = useState('');
   const [loading, setLoading] = useState(false);
   const [responseMeta, setResponseMeta] = useState(null);
   const [copyStatus, setCopyStatus] = useState('idle');
@@ -73,12 +74,30 @@ export default function ApiPlayground() {
   const handleSelectPreset = (preset) => {
     setSelectedPreset(preset);
     setRequestBody(preset.defaultBody || '');
+    setPayloadError('');
     setResponseMeta(null);
   };
 
   const handleExecute = async () => {
-    setLoading(true);
     setCopyStatus('idle');
+    setResponseMeta(null);
+
+    if (selectedPreset.method === 'POST') {
+      if (!requestBody.trim()) {
+        setPayloadError('required');
+        return;
+      }
+
+      try {
+        JSON.parse(requestBody);
+      } catch {
+        setPayloadError('invalid');
+        return;
+      }
+    }
+
+    setPayloadError('');
+    setLoading(true);
     const start = performance.now();
 
     try {
@@ -90,7 +109,7 @@ export default function ApiPlayground() {
         },
       };
 
-      if (selectedPreset.method === 'POST' && requestBody.trim()) {
+      if (selectedPreset.method === 'POST') {
         options.body = requestBody;
       }
 
@@ -261,12 +280,25 @@ export default function ApiPlayground() {
                   <textarea
                     id="api-request-body"
                     value={requestBody}
-                    onChange={(e) => setRequestBody(e.target.value)}
+                    onChange={(e) => {
+                      setRequestBody(e.target.value);
+                      if (payloadError) setPayloadError('');
+                    }}
                     rows={6}
                     spellCheck={false}
-                    className="min-h-36 max-h-80 w-full resize-y rounded-xl border border-white/10 bg-black/60 p-3 font-mono text-xs text-slate-200 transition-[border-color,box-shadow] duration-200 focus:border-teal-400/50 focus:outline-none focus:ring-2 focus:ring-teal-400/20"
+                    aria-invalid={Boolean(payloadError)}
+                    aria-describedby={payloadError ? 'api-payload-error' : undefined}
+                    className={`min-h-36 max-h-80 w-full resize-y rounded-xl border bg-black/60 p-3 font-mono text-xs text-slate-200 transition-[border-color,box-shadow] duration-200 focus:outline-none focus:ring-2 ${payloadError ? 'border-rose-400/60 focus:border-rose-400/70 focus:ring-rose-400/20' : 'border-white/10 focus:border-teal-400/50 focus:ring-teal-400/20'}`}
                     placeholder={t('Enter JSON payload...', 'Masukkan payload JSON...')}
                   />
+                  {payloadError && (
+                    <p id="api-payload-error" role="alert" className="mt-2 flex items-start gap-2 font-mono text-[11px] text-rose-400">
+                      <Icon name="triangle" className="h-3.5 w-3.5 shrink-0" />
+                      {payloadError === 'required'
+                        ? t('Enter a JSON payload before sending.', 'Isi payload JSON sebelum mengirim.')
+                        : t('Enter valid JSON before sending.', 'Masukkan JSON yang valid sebelum mengirim.')}
+                    </p>
+                  )}
                 </div>
               )}
 
