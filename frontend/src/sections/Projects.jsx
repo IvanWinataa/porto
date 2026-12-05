@@ -124,6 +124,7 @@ export default function Projects() {
   const [searchQuery, setSearchQuery] = useState('');
   const [categories, setCategories] = useState(['All']);
   const [loading, setLoading] = useState(true);
+  const [usingFallback, setUsingFallback] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
 
   const technologies = [...new Set(projects.flatMap((project) => project.tech_stack || []))]
@@ -186,11 +187,13 @@ export default function Projects() {
           setCategories(cats);
         } else {
           // Use mock project data fallback
+          setUsingFallback(true);
           setProjects(MOCK_PROJECTS);
           setCategories(['All', 'Fullstack', 'Backend', 'Frontend']);
         }
       } catch (err) {
         console.warn('API fetch failed, falling back to curated mock project data:', err.message);
+        setUsingFallback(true);
         setProjects(MOCK_PROJECTS);
         setCategories(['All', 'Fullstack', 'Backend', 'Frontend']);
       } finally {
@@ -212,6 +215,13 @@ export default function Projects() {
           title={t('Featured Projects', 'Proyek Unggulan')}
           description={t('Selected software systems, fullstack platforms, and APIs.', 'Pilihan sistem perangkat lunak, platform fullstack, dan API.')}
         />
+
+        {usingFallback && (
+          <div role="status" className="mb-6 flex items-start gap-3 rounded-xl border border-teal-400/20 bg-gradient-to-r from-blue-500/[0.08] to-teal-500/[0.06] px-4 py-3 text-sm text-slate-300">
+            <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-teal-400" />
+            <p>{t('Showing example projects while portfolio data is unavailable.', 'Menampilkan contoh proyek karena data portofolio belum tersedia.')}</p>
+          </div>
+        )}
 
         {/* Search and technology filter */}
         <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_16rem] mb-6">
