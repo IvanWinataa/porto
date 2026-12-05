@@ -118,10 +118,12 @@ export default function ApiPlayground() {
 
       const rawResponse = await res.text();
       let data;
+      let isJson = true;
       try {
         data = JSON.parse(rawResponse);
       } catch {
-        data = { raw: rawResponse };
+        data = rawResponse;
+        isJson = false;
       }
 
       setResponseMeta({
@@ -134,6 +136,7 @@ export default function ApiPlayground() {
           'x-content-type-options': res.headers.get('x-content-type-options') || 'nosniff',
         },
         body: data,
+        isJson,
         isSimulated: false,
       });
     } catch (error) {
@@ -164,6 +167,7 @@ export default function ApiPlayground() {
         timeMs: elapsed,
         headers: { 'content-type': 'application/json', 'x-mode': 'demonstration-fallback' },
         body: fallbackData,
+        isJson: true,
         isSimulated: true,
       });
     } finally {
@@ -171,13 +175,17 @@ export default function ApiPlayground() {
     }
   };
 
+  const formattedResponse = responseMeta
+    ? responseMeta.isJson ? JSON.stringify(responseMeta.body, null, 2) : responseMeta.body
+    : '';
+
   const handleCopyResponse = async () => {
     if (!responseMeta) return;
     if (copyStatusTimer.current) window.clearTimeout(copyStatusTimer.current);
 
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
-      await navigator.clipboard.writeText(JSON.stringify(responseMeta.body, null, 2));
+      await navigator.clipboard.writeText(formattedResponse);
       setCopyStatus('copied');
     } catch (error) {
       console.warn('Copying the API response failed:', error);
@@ -338,7 +346,9 @@ export default function ApiPlayground() {
                   <div className="w-3 h-3 rounded-full bg-red-500/80 border border-red-600/50" />
                   <div className="w-3 h-3 rounded-full bg-yellow-500/80 border border-yellow-600/50" />
                   <div className="w-3 h-3 rounded-full bg-green-500/80 border border-green-600/50" />
-                  <span className="ml-2 font-mono text-xs text-slate-400 font-medium">response-output.json</span>
+                  <span className="ml-2 font-mono text-xs text-slate-400 font-medium">
+                    {responseMeta?.isJson === false ? 'response-output.txt' : 'response-output.json'}
+                  </span>
                 </div>
 
                 {responseMeta && (
@@ -398,7 +408,7 @@ export default function ApiPlayground() {
                           ? 'text-emerald-300/90'
                           : 'text-rose-300/90'
                     }`}>
-                      {JSON.stringify(responseMeta.body, null, 2)}
+                      {formattedResponse}
                     </pre>
                   </>
                 ) : (
@@ -450,7 +460,9 @@ export default function ApiPlayground() {
                       ? t('Response copied', 'Respons tersalin')
                       : copyStatus === 'failed'
                         ? t('Could not copy response', 'Respons gagal disalin')
-                        : t('Copy response JSON', 'Salin JSON respons')}
+                        : responseMeta.isJson
+                          ? t('Copy response JSON', 'Salin JSON respons')
+                          : t('Copy response text', 'Salin teks respons')}
                     className="inline-flex min-h-8 min-w-[6rem] items-center justify-end gap-1.5 rounded-lg px-2 font-mono text-[11px] text-slate-400 transition-[background-color,color] hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
                   >
                     {copyStatus === 'copied' ? (
@@ -473,7 +485,7 @@ export default function ApiPlayground() {
                         <svg aria-hidden="true" className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                         </svg>
-                        <span>{t('Copy JSON', 'Salin JSON')}</span>
+                        <span>{responseMeta.isJson ? t('Copy JSON', 'Salin JSON') : t('Copy Text', 'Salin Teks')}</span>
                       </>
                     )}
                   </button>
