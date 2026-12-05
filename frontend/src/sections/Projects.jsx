@@ -23,8 +23,8 @@ const MOCK_PROJECTS = [
       ]
     },
     tech_stack: ['React 19', 'Node.js', 'Express', 'PostgreSQL', 'TailwindCSS', 'WebSockets'],
-    github_url: 'https://github.com',
-    live_url: 'https://example.com',
+    github_url: null,
+    live_url: null,
     gradient: 'from-blue-600/30 to-teal-500/30'
   },
   {
@@ -43,8 +43,8 @@ const MOCK_PROJECTS = [
       ]
     },
     tech_stack: ['Next.js', 'PostgreSQL', 'Express.js', 'Stripe API', 'TailwindCSS'],
-    github_url: 'https://github.com',
-    live_url: 'https://example.com',
+    github_url: null,
+    live_url: null,
     gradient: 'from-teal-600/30 to-teal-500/30'
   },
   {
@@ -62,7 +62,7 @@ const MOCK_PROJECTS = [
       ]
     },
     tech_stack: ['Node.js', 'Express', 'PostgreSQL', 'JWT', 'Docker'],
-    github_url: 'https://github.com',
+    github_url: null,
     live_url: null,
     gradient: 'from-teal-600/30 to-blue-500/30'
   },
@@ -81,8 +81,8 @@ const MOCK_PROJECTS = [
       ]
     },
     tech_stack: ['React', 'TypeScript', 'TailwindCSS', 'Figma', 'Vite'],
-    github_url: 'https://github.com',
-    live_url: 'https://example.com',
+    github_url: null,
+    live_url: null,
     gradient: 'from-blue-700/30 to-teal-500/30'
   }
 ];
