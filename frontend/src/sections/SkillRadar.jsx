@@ -151,7 +151,7 @@ export default function SkillRadar() {
               <div className="w-full flex flex-col items-start gap-2 justify-between font-mono text-[10px] text-slate-400 pb-2 mb-4 border-b border-white/10 sm:flex-row sm:items-center sm:text-xs">
                 <span className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-blue-400 animate-pulse" />
-                  SVG Vector Competency Radar
+                  {t('Explore Skill Areas', 'Jelajahi Bidang Keahlian')}
                 </span>
                   <span className="text-teal-300 font-bold">{t('6-Axis Metric', 'Metrik 6 Sumbu')}</span>
               </div>
@@ -286,7 +286,7 @@ export default function SkillRadar() {
                         onClick={() => setSelectedSkillIndex(idx)}
                         aria-pressed={isSelected}
                         aria-label={t(`Show ${skill.label} details`, `Tampilkan detail ${skill.label}`)}
-                        className={`flex min-h-[62px] min-w-0 w-full items-center gap-2 rounded-xl border p-2 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 sm:gap-2.5 sm:p-2.5 ${
+                        className={`flex min-h-[76px] min-w-0 w-full items-center gap-2 rounded-xl border p-2 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 sm:gap-2.5 sm:p-2.5 ${
                           isSelected
                             ? 'border-teal-300/45 bg-teal-400/10 shadow-[0_0_18px_rgba(20,184,166,0.12)]'
                             : 'border-white/10 bg-white/[0.025] hover:border-blue-300/30 hover:bg-white/[0.05]'
@@ -300,10 +300,10 @@ export default function SkillRadar() {
                           <Icon name={skill.icon} className="h-4 w-4" />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className={`block break-words font-mono text-[10px] font-semibold leading-tight sm:truncate sm:text-[11px] ${isSelected ? 'text-white' : 'text-slate-300'}`}>
+                          <span className={`block break-words font-mono text-[11px] font-semibold leading-tight sm:text-xs ${isSelected ? 'text-white' : 'text-slate-300'}`}>
                             {skill.label}
                           </span>
-                          <span className="mt-1 block break-words font-mono text-[9px] text-slate-500 sm:truncate sm:text-[10px]">
+                          <span className="mt-1 block break-words font-mono text-[11px] leading-snug text-slate-400">
                             {skill.score}% · {t(skill.level, skill.levelId)}
                           </span>
                         </span>
