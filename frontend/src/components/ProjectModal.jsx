@@ -120,7 +120,7 @@ export default function ProjectModal({ project, onClose }) {
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-7 sm:py-6">
         {/* Visual Banner Preview */}
-        <div className={`relative mb-6 flex h-44 w-full items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br sm:mb-8 sm:h-64 ${project.gradient || 'from-blue-900/50 to-teal-900/50'}`}>
+        <div className={`project-modal-preview relative mb-6 flex h-44 w-full items-end overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br sm:mb-8 sm:h-64 ${project.gradient || 'from-blue-900/50 to-teal-900/50'}`}>
           {project.image_url && (
             <img
               src={project.image_url}
@@ -135,12 +135,16 @@ export default function ProjectModal({ project, onClose }) {
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-black/10" />
           <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none"></div>
           
-          <div className="absolute w-48 h-48 bg-blue-500/30 rounded-full blur-3xl"></div>
-          <div className="absolute w-36 h-36 bg-teal-500/20 rounded-full blur-2xl -bottom-6 -right-6"></div>
+          {!project.image_url && (
+            <>
+              <div aria-hidden="true" className="absolute h-48 w-48 rounded-full bg-blue-500/30 blur-3xl" />
+              <div aria-hidden="true" className="absolute -bottom-6 -right-6 h-36 w-36 rounded-full bg-teal-500/20 blur-2xl" />
+            </>
+          )}
 
-          <div className="z-10 text-center px-4">
-            <div className="mb-2 font-mono text-[10px] uppercase tracking-wider text-slate-400 sm:text-xs sm:tracking-widest">// {t('SYSTEM PREVIEW ARCHITECTURE', 'PRATINJAU SISTEM')}</div>
-            <div className="break-words text-balance text-lg font-bold text-gradient sm:text-2xl">{project.title}</div>
+          <div className="relative z-10 w-full px-4 pb-4 sm:px-6 sm:pb-6">
+            <div className="mb-1.5 font-mono text-[10px] uppercase tracking-widest text-white/80 sm:text-xs">// {t('Project Preview', 'Pratinjau Proyek')}</div>
+            <div className="break-words text-balance text-lg font-bold text-white drop-shadow-lg sm:text-2xl">{project.title}</div>
           </div>
         </div>
 
