@@ -23,19 +23,27 @@ export default function Experience() {
 
         {/* Timeline Container */}
         <div className="experience-timeline relative ml-3 space-y-8 pl-5 sm:ml-4 sm:space-y-12 sm:pl-6 md:ml-36 md:pl-10">
-          {experiences.map((exp, index) => (
+          {experiences.map((exp, index) => {
+            const isCurrentRole = exp.period.toUpperCase().includes('PRESENT');
+
+            return (
             <ScrollReveal key={exp.id} delay={Math.min(index * 100, 300)} className="relative group">
               
               {/* Glowing Node Marker */}
               <div
                 aria-hidden="true"
                 className={`experience-timeline-node absolute -left-[26px] sm:-left-[31px] md:-left-[47px] top-2 w-4 h-4 rounded-full bg-blue-500 border-4 border-[#030712] shadow-[0_0_15px_rgba(59,130,246,0.9)] group-hover:scale-125 group-hover:bg-teal-400 group-hover:shadow-[0_0_20px_rgba(20,184,166,0.9)] transition-all duration-300 ${
-                  exp.period.toUpperCase().includes('PRESENT') ? 'is-current' : ''
+                  isCurrentRole ? 'is-current' : ''
                 }`}
               />
 
               {/* Period badge floating left on Desktop */}
-              <div className="hidden md:block absolute -left-48 top-1.5 font-mono text-xs text-teal-300 bg-teal-500/10 border border-teal-500/20 px-3 py-1 rounded-full text-center w-36 shadow-sm">
+              <div className={`hidden md:block absolute -left-48 top-1.5 font-mono text-xs px-3 py-1 rounded-full text-center w-36 border ${
+                isCurrentRole
+                  ? 'border-teal-300/40 bg-teal-400/15 text-teal-200 shadow-[0_0_18px_rgba(20,184,166,0.12)]'
+                  : 'text-teal-300 bg-teal-500/10 border-teal-500/20 shadow-sm'
+              }`}>
+                {isCurrentRole && <span aria-hidden="true" className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-teal-300 align-middle shadow-[0_0_8px_rgba(45,212,191,0.85)]" />}
                 {getPeriodLabel(exp.period, language)}
               </div>
 
@@ -43,7 +51,12 @@ export default function Experience() {
               <GlassCard className="hover:border-blue-500/40 transition-all duration-300">
                 
                 {/* Mobile Period badge */}
-                <div className="md:hidden inline-block mb-3 font-mono text-xs text-teal-300 bg-teal-500/10 border border-teal-500/20 px-3 py-1 rounded-full">
+                <div className={`md:hidden inline-block mb-3 font-mono text-xs px-3 py-1 rounded-full border ${
+                  isCurrentRole
+                    ? 'border-teal-300/40 bg-teal-400/15 text-teal-200 shadow-[0_0_18px_rgba(20,184,166,0.12)]'
+                    : 'text-teal-300 bg-teal-500/10 border-teal-500/20'
+                }`}>
+                  {isCurrentRole && <span aria-hidden="true" className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-teal-300 align-middle shadow-[0_0_8px_rgba(45,212,191,0.85)]" />}
                   {getPeriodLabel(exp.period, language)}
                 </div>
 
@@ -89,7 +102,8 @@ export default function Experience() {
                 </div>
               </GlassCard>
             </ScrollReveal>
-          ))}
+            );
+          })}
         </div>
 
       </div>
