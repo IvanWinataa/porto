@@ -70,12 +70,12 @@ export default function Hero({ onOpenResume }) {
             </p>
 
             {/* Live Availability Badge */}
-            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 shadow-[0_0_15px_rgba(16,185,129,0.15)] backdrop-blur-md sm:gap-2.5 sm:px-3.5">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-teal-400/30 bg-teal-400/10 px-3 py-1.5 shadow-[0_0_15px_rgba(20,184,166,0.15)] backdrop-blur-md sm:gap-2.5 sm:px-3.5">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-300 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-teal-400"></span>
               </span>
-              <span className="font-mono text-[10px] font-semibold uppercase leading-relaxed tracking-wide text-emerald-300 sm:text-xs sm:tracking-wider">
+              <span className="font-mono text-[10px] font-semibold uppercase leading-relaxed tracking-wide text-teal-200 sm:text-xs sm:tracking-wider">
                 {t('Available for new projects & roles', 'Terbuka untuk proyek dan posisi baru')}
               </span>
             </div>
