@@ -628,6 +628,10 @@ html[data-theme='light'] main > .scroll-reveal + .scroll-reveal::before {
   position: relative;
 }
 
+html[data-theme='light'] .scroll-progress-track {
+  background-color: rgba(37, 99, 235, 0.12);
+}
+
 .scroll-progress-fill.is-active::after {
   position: absolute;
   top: 50%;

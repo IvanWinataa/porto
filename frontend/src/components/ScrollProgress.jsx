@@ -44,7 +44,7 @@ export default function ScrollProgress() {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={percentage}
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-1 bg-white/[0.04]"
+      className="scroll-progress-track pointer-events-none fixed inset-x-0 top-0 z-[60] h-1 bg-white/[0.04]"
     >
       <div
         aria-hidden="true"
