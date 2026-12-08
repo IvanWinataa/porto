@@ -199,8 +199,9 @@ export default function ResumeModal({ isOpen, onClose }) {
             </div>
 
             <div className="shrink-0 flex sm:flex-col items-start sm:items-end gap-2 font-mono text-xs">
-              <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
-                ● {t('Available for Hire', 'Siap Menerima Proyek')}
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-teal-300">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-teal-400 shadow-[0_0_8px_rgba(45,212,191,0.75)]" />
+                {t('Available for Hire', 'Siap Menerima Proyek')}
               </span>
               <span className="text-slate-500 text-[11px]">
                 {t('Status: Active 2026', 'Status: Aktif 2026')}
