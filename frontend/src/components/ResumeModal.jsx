@@ -175,7 +175,7 @@ export default function ResumeModal({ isOpen, onClose }) {
         </div>
 
         {/* Scrollable Printable Resume Content */}
-        <div id="resume-printable-content" className="p-6 sm:p-10 overflow-y-auto space-y-8 text-slate-200">
+        <div id="resume-printable-content" className="p-4 sm:p-10 overflow-y-auto space-y-8 text-slate-200">
           
           {/* Header Profile */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-white/10">
