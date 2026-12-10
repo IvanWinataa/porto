@@ -472,6 +472,10 @@ html[data-theme='light'] .contact-field:focus-within label {
     visibility 0s linear var(--scroll-reveal-delay, 0ms);
 }
 
+.scroll-reveal > section[id] {
+  scroll-margin-top: 1.5rem;
+}
+
 main > .scroll-reveal + .scroll-reveal {
   position: relative;
 }
