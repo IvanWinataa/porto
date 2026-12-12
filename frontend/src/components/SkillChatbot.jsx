@@ -364,9 +364,21 @@ export default function SkillChatbot() {
             title={t('Drag the header to move the chat', 'Seret header untuk memindahkan chat')}
             className="flex cursor-grab touch-none select-none items-center justify-between border-b border-white/10 bg-black/30 px-4 py-3 active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
           >
-            <div>
-              <h2 id="skill-chatbot-title" className="text-sm font-bold text-white">{t('Portfolio Assistant', 'Asisten Portofolio')}</h2>
-              <p id="skill-chatbot-move-help" className="mt-0.5 text-[11px] text-slate-400">{t('Drag header or focus it and use arrow keys to move', 'Seret header atau fokuskan lalu gunakan tombol panah untuk memindahkan')}</p>
+            <div className="flex min-w-0 items-center gap-3">
+              <span aria-hidden="true" className="flex h-8 w-6 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-slate-500">
+                <svg className="h-[18px] w-3" fill="currentColor" viewBox="0 0 12 18">
+                  <circle cx="3" cy="3" r="1.2" />
+                  <circle cx="9" cy="3" r="1.2" />
+                  <circle cx="3" cy="9" r="1.2" />
+                  <circle cx="9" cy="9" r="1.2" />
+                  <circle cx="3" cy="15" r="1.2" />
+                  <circle cx="9" cy="15" r="1.2" />
+                </svg>
+              </span>
+              <div className="min-w-0">
+                <h2 id="skill-chatbot-title" className="text-sm font-bold text-white">{t('Portfolio Assistant', 'Asisten Portofolio')}</h2>
+                <p id="skill-chatbot-move-help" className="mt-0.5 text-[11px] text-slate-400">{t('Drag header or focus it and use arrow keys to move', 'Seret header atau fokuskan lalu gunakan tombol panah untuk memindahkan')}</p>
+              </div>
             </div>
             <button
               type="button"
