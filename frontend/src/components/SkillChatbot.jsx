@@ -396,7 +396,7 @@ export default function SkillChatbot() {
                   {message.action && (
                     <a
                       href={message.action.href}
-                      className="inline-flex items-center gap-1 rounded-lg border border-teal-400/20 bg-teal-400/5 px-2.5 py-1.5 text-[11px] font-medium text-teal-200 transition-colors hover:border-teal-300/40 hover:bg-teal-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+                      className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-teal-400/20 bg-teal-400/5 px-3 py-2 text-[11px] font-medium text-teal-200 transition-colors hover:border-teal-300/40 hover:bg-teal-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
                     >
                       {message.action.label}
                       <svg aria-hidden="true" className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -415,7 +415,7 @@ export default function SkillChatbot() {
                     key={suggestion}
                     type="button"
                     onClick={() => submitQuestion(suggestion)}
-                    className="rounded-full border border-teal-400/20 bg-teal-400/5 px-2.5 py-1.5 text-left text-[10px] leading-snug text-teal-100 transition hover:border-teal-300/50 hover:bg-teal-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+                    className="min-h-11 rounded-full border border-teal-400/20 bg-teal-400/5 px-3 py-2 text-left text-[10px] leading-snug text-teal-100 transition hover:border-teal-300/50 hover:bg-teal-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
                   >
                     {suggestion}
                   </button>
